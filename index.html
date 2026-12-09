@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Mehedi Hasan Sikder | CSE &amp; Networking Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cyber-grid antialiased overflow-x-hidden selection:bg-sky-500/30">
+  <div class="fixed inset-0 pointer-events-none ambient-glow z-0"></div>
+
+  <!-- Preloader / Intro Screen -->
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#04060d] transition-opacity duration-500 no-print">
+    <div class="relative w-20 h-20 flex items-center justify-center mb-6">
+      <div class="absolute inset-0 rounded-2xl border-2 border-sky-400/40 rotate-45 animate-pulse"></div>
+      <div class="absolute inset-1 rounded-2xl border border-indigo-400/50 -rotate-12"></div>
+      <span class="text-2xl font-extrabold gradient-text font-mono">M.</span>
+    </div>
+    <p class="text-xs font-mono tracking-[0.25em] text-sky-400 uppercase mb-3">Initializing Portfolio...</p>
+    <div class="w-56 h-1.5 rounded-full bg-slate-800 overflow-hidden mb-5">
+      <div id="preloader-bar" class="h-full w-1/3 gradient-btn transition-all duration-300"></div>
+    </div>
+    <button id="btn-skip-intro" type="button" class="px-4 py-1.5 rounded-full text-xs font-mono border border-slate-700 text-slate-300 hover:border-sky-400 hover:text-white transition-colors">
+      Skip Intro →
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl bg-slate-900/95 text-white px-4 py-3 text-sm font-medium shadow-2xl border border-sky-400/40 backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg">Done</span>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed right-2 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-center gap-2 no-print">
+    <div class="w-1 h-28 rounded-full bg-slate-800 overflow-hidden">
+      <div id="scroll-progress" class="w-full h-0 gradient-btn transition-all duration-150"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-[#04060d]/80 backdrop-blur-xl no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="text-xl font-extrabold tracking-tight text-white shrink-0">
+        Mehedi<span class="gradient-text">.</span>
+      </a>
+
+      <nav id="main-nav" class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-300">
+        <a href="#home" class="nav-link active px-3 py-1.5 rounded-lg transition-all">Home</a>
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">About</a>
+        <a href="#resume" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">Resume</a>
+        <a href="#certificates" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">Certificates</a>
+        <a href="#services" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">Skills</a>
+        <a href="#portfolio" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">Projects</a>
+        <a href="#toolkit" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">Toolkit</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg hover:text-white transition-all">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-theme-studio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-slate-200 hover:text-white transition-all">
+          <span class="w-2.5 h-2.5 rounded-full gradient-btn"></span>
+          <span id="theme-label">Obsidian</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg glass-card text-slate-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#04060d]/95 px-4 py-3 space-y-1.5 text-sm font-medium">
+      <a href="#home" class="block py-1.5 text-slate-300 hover:text-sky-400">Home</a>
+      <a href="#about" class="block py-1.5 text-slate-300 hover:text-sky-400">About</a>
+      <a href="#resume" class="block py-1.5 text-slate-300 hover:text-sky-400">Resume</a>
+      <a href="#services" class="block py-1.5 text-slate-300 hover:text-sky-400">Skills</a>
+      <a href="#portfolio" class="block py-1.5 text-slate-300 hover:text-sky-400">Projects</a>
+      <a href="#toolkit" class="block py-1.5 text-slate-300 hover:text-sky-400">Toolkit</a>
+      <a href="#contact" class="block py-1.5 text-slate-300 hover:text-sky-400">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:py-20">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Open to Internships &amp; Entry-Level Roles • Dhaka, Bangladesh</span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xl sm:text-2xl font-semibold text-slate-300">Hi, I’m</p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight gradient-text leading-tight">
+              Md. Mehedi Hasan Sikder
+            </h1>
+            <div class="text-lg sm:text-2xl font-bold text-white pt-1 h-8 flex items-center">
+              <span>A passionate&nbsp;</span>
+              <span id="typewriter-text" class="text-sky-400">Networking Enthusiast</span>
+              <span class="cursor-blink text-sky-400 ml-0.5">|</span>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+            Computer Science and Engineering student at Dhaka International University seeking an internship or entry-level opportunity in Networking and IT Support. Experienced with Cisco Packet Tracer, router &amp; switch setup, IP addressing, and practical troubleshooting.
+          </p>
+
+          <!-- Social Links -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/mehedihasansikder123-dev" target="_blank" rel="noopener noreferrer" title="GitHub" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-white transition-all">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/mehedi-hasan-8758b2338" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-white transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.facebook.com/rj.smsaim" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-white transition-all">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <button id="btn-copy-email" type="button" title="Copy Email" class="inline-flex items-center gap-2 px-3.5 h-10 rounded-xl glass-card text-xs font-mono text-slate-300 hover:text-white transition-all">
+              <i data-lucide="mail" class="w-4 h-4 text-sky-400"></i>
+              <span>mehedihasansikder123@gmail.com</span>
+            </button>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button id="btn-download-cv" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 gradient-btn shadow-lg shadow-sky-500/20 hover:opacity-95 transition-all">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print / Save Portfolio</span>
+            </button>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold glass-card text-white hover:border-sky-400 transition-all">
+              <span>Let's Talk</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Circular Portrait with Neon Ring & Floating Badges -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-2 border-dashed border-sky-400/35 spin-slow"></div>
+            <div class="absolute inset-3 rounded-full p-1 ring-gradient shadow-2xl shadow-sky-500/25">
+              <div class="w-full h-full rounded-full overflow-hidden bg-slate-950">
+                <img src="assets/profile.jpg" alt="Md. Mehedi Hasan Sikder" class="w-full h-full object-cover max-w-full" />
+              </div>
+            </div>
+
+            <div class="absolute -left-3 sm:-left-6 bottom-10 glass-card px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                <i data-lucide="network" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Cisco Packet Tracer</div>
+                <div class="text-[10px] text-slate-400">Router &amp; Switch Setup</div>
+              </div>
+            </div>
+
+            <div class="absolute -right-2 sm:-right-5 top-8 glass-card px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">B.Sc. in CSE</div>
+                <div class="text-[10px] text-slate-400">8th Semester • DIU</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (WHO I AM) -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">WHO I AM</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">About Me</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-mono text-slate-400">mehedi@diu-cse:~$ status</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">AVAILABLE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="text-2xl font-extrabold gradient-text">8th Sem</div>
+                <div class="text-xs text-slate-400 mt-1">B.Sc. in CSE (DIU)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="text-2xl font-extrabold text-sky-400">Cisco</div>
+                <div class="text-xs text-slate-400 mt-1">Packet Tracer Labs</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 font-mono text-xs text-slate-300 space-y-1">
+              <div><span class="text-sky-400">Career Interest:</span> Networking, IT Support, NetAdmin</div>
+              <div><span class="text-purple-400">Location:</span> Dhaka, Bangladesh</div>
+              <div><span class="text-emerald-400">Languages:</span> Bengali (Native), English (Good)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            I am a dedicated Computer Science and Engineering (CSE) undergraduate at Dhaka International University with a strong interest in Networking, IT Support, and Network Administration. Alongside my academic foundation in C, C++, Python, and Web technologies, I practice network topology design, IP addressing, and router/switch configuration in Cisco Packet Tracer—eager to apply my skills and grow within a professional IT team.
+          </p>
+
+          <!-- 2x3 Areas of Expertise Pill Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+              <i data-lucide="network" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>Cisco Packet Tracer</span>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+              <i data-lucide="router" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>Router &amp; Switch Setup</span>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+              <i data-lucide="globe" class="w-4 h-4 text-purple-400 shrink-0"></i>
+              <span>IP Addressing &amp; Routing</span>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+              <i data-lucide="code-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>C, C++, Python &amp; JS</span>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+              <i data-lucide="git-branch" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>Git &amp; GitHub</span>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-slate-200">
+              <i data-lucide="wrench" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <span>IT Troubleshooting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section (MY BACKGROUND) -->
+    <section id="resume" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">MY BACKGROUND</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Education &amp; Strengths</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Education Timeline -->
+        <div class="space-y-5">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-sky-400"></i>
+            <span>Educational Qualifications</span>
+          </h3>
+          <div class="border-l-2 border-slate-800 pl-5 space-y-5">
+            <div class="relative glass-card rounded-xl p-5">
+              <span class="w-3 h-3 rounded-full bg-sky-400 absolute -left-[27px] top-6 ring-4 ring-[#04060d]"></span>
+              <span class="text-xs font-mono text-sky-400">2023 – Present • Dhaka, Bangladesh</span>
+              <h4 class="text-base font-bold text-white mt-1">B.Sc. in Computer Science and Engineering</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Dhaka International University, Bangladesh</p>
+              <p class="text-xs text-slate-300 mt-2">Currently studying in 8th Semester.</p>
+            </div>
+            <div class="relative glass-card rounded-xl p-5">
+              <span class="w-3 h-3 rounded-full bg-indigo-400 absolute -left-[27px] top-6 ring-4 ring-[#04060d]"></span>
+              <span class="text-xs font-mono text-indigo-400">2020 – 2022 • Barisal, Bangladesh</span>
+              <h4 class="text-base font-bold text-white mt-1">Higher Secondary Certificate (HSC)</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Barishal Zilla School • Group: Science</p>
+              <p class="text-xs text-slate-300 mt-1">GPA: 4.55 out of 5.00</p>
+            </div>
+            <div class="relative glass-card rounded-xl p-5">
+              <span class="w-3 h-3 rounded-full bg-purple-400 absolute -left-[27px] top-6 ring-4 ring-[#04060d]"></span>
+              <span class="text-xs font-mono text-purple-400">2018 – 2020 • Barisal, Bangladesh</span>
+              <h4 class="text-base font-bold text-white mt-1">Secondary School Certificate (SSC)</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Barishal Zilla School • Group: Science</p>
+              <p class="text-xs text-slate-300 mt-1">GPA: 4.59 out of 5.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strengths & Reference -->
+        <div class="space-y-5">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-purple-400"></i>
+            <span>Strengths &amp; Reference</span>
+          </h3>
+          <div class="border-l-2 border-slate-800 pl-5 space-y-5">
+            <div class="relative glass-card rounded-xl p-5">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 absolute -left-[27px] top-6 ring-4 ring-[#04060d]"></span>
+              <span class="text-xs font-mono text-emerald-400">Professional Strengths</span>
+              <h4 class="text-base font-bold text-white mt-1">Work Ethic &amp; Problem Solving</h4>
+              <ul class="text-xs text-slate-300 mt-2 space-y-1.5">
+                <li>• Strong willingness to learn and improve technical skills</li>
+                <li>• Logical thinking and structured troubleshooting</li>
+                <li>• Teamwork &amp; collaboration through academic projects</li>
+                <li>• Responsible, adaptable, and keen on hands-on IT work</li>
+              </ul>
+            </div>
+            <div class="relative glass-card rounded-xl p-5">
+              <span class="w-3 h-3 rounded-full bg-sky-400 absolute -left-[27px] top-6 ring-4 ring-[#04060d]"></span>
+              <span class="text-xs font-mono text-sky-400">Professional Reference</span>
+              <h4 class="text-base font-bold text-white mt-1">Md. Mazba Kamal</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Deputy Manager, B-Trac Solutions Ltd.</p>
+              <p class="text-xs font-mono text-slate-300 mt-2">mazba.cse@gmail.com • +8801728389462</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates & Seminars Section -->
+    <section id="certificates" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">VERIFIED CREDENTIALS</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Certificates &amp; Seminars</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Certificate 1: Enterprise Network Infrastructure -->
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+          <div class="h-44 bg-slate-950 overflow-hidden border-b border-slate-800/80 cursor-pointer" data-cert-img="assets/cert-network-infra.jpg" data-cert-title="Enterprise Network Infrastructure: Configuration, Administration &amp; Management">
+            <img src="assets/cert-network-infra.jpg" alt="Enterprise Network Infrastructure Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300 max-w-full" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-mono text-sky-400 uppercase">Cyber Security Club DIU • Oct 15, 2026</span>
+              <h3 class="text-sm font-bold text-white mt-1 leading-snug">Enterprise Network Infrastructure: Configuration, Administration &amp; Management</h3>
+              <p class="text-xs text-slate-400 mt-1.5 font-mono">ID: CSC-2026-SEMINAR-10D2F6A3</p>
+            </div>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <button type="button" data-cert-img="assets/cert-network-infra.jpg" data-cert-title="Enterprise Network Infrastructure: Configuration, Administration &amp; Management" class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i><span>View</span>
+              </button>
+              <a href="https://www.cybersecdiu.club/verify/CSC-2026-SEMINAR-10D2F6A3" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1">
+                <span>Verify</span><i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certificate 2: Foundation English Certificate -->
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+          <div class="h-44 bg-slate-950 overflow-hidden border-b border-slate-800/80 cursor-pointer" data-cert-img="assets/cert-english.jpg" data-cert-title="Foundation English Certificate (36-Hour Course)">
+            <img src="assets/cert-english.jpg" alt="Foundation English Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300 max-w-full" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-mono text-purple-400 uppercase">CECD, DIU • Nov 2023</span>
+              <h3 class="text-sm font-bold text-white mt-1 leading-snug">Foundation English Certificate (36-Hour Course)</h3>
+              <p class="text-xs text-slate-400 mt-1.5 font-mono">Grade: 3.50 (A-) / 4.00 • Sl: 221469</p>
+            </div>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+              <button type="button" data-cert-img="assets/cert-english.jpg" data-cert-title="Foundation English Certificate (36-Hour Course)" class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i><span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certificate 3: Student Mental Well-Being Seminar -->
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all">
+          <div class="h-44 bg-slate-950 overflow-hidden border-b border-slate-800/80 cursor-pointer" data-cert-img="assets/cert-seminar.jpg" data-cert-title="Student Mental Well-Being in Higher Education">
+            <img src="assets/cert-seminar.jpg" alt="DIU CSE Seminar Certificate" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300 max-w-full" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-mono text-emerald-400 uppercase">Dept. of CSE, DIU • Oct 10, 2026</span>
+              <h3 class="text-sm font-bold text-white mt-1 leading-snug">Student Mental Well-Being in Higher Education Seminar</h3>
+              <p class="text-xs text-slate-400 mt-1.5 font-mono">HEAT Sub-Project-13814 • STC, DIU</p>
+            </div>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+              <button type="button" data-cert-img="assets/cert-seminar.jpg" data-cert-title="Student Mental Well-Being in Higher Education" class="text-xs font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i><span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">TECHNICAL STACK</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Skills &amp; Expertise</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="network" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold text-white">Networking &amp; Cisco</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Core computer networking fundamentals and topology configuration.</p>
+          <ul class="text-xs text-slate-300 space-y-1 pt-1">
+            <li>• Cisco Packet Tracer simulation</li>
+            <li>• Basic router &amp; switch setup</li>
+            <li>• IP addressing &amp; troubleshooting</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center"><i data-lucide="code-2" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold text-white">Programming Languages</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Foundational CSE programming and problem-solving skills.</p>
+          <ul class="text-xs text-slate-300 space-y-1 pt-1">
+            <li>• C &amp; C++</li>
+            <li>• Python (Academic &amp; ML projects)</li>
+            <li>• JavaScript</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="layout" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold text-white">Web, Tools &amp; OS</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Front-end web basics, version control, and operating systems.</p>
+          <ul class="text-xs text-slate-300 space-y-1 pt-1">
+            <li>• HTML5, CSS3, JavaScript</li>
+            <li>• Git &amp; GitHub</li>
+            <li>• Windows Administration</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Projects Section (WHAT I'VE BUILT) -->
+    <section id="portfolio" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">WHAT I'VE BUILT</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Academic &amp; Networking Projects</h2>
+        </div>
+        <div id="lab-filters" class="flex flex-wrap gap-2">
+          <button data-lab="all" class="lab-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold gradient-btn text-slate-950">All</button>
+          <button data-lab="networking" class="lab-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-slate-300">Networking</button>
+          <button data-lab="cse" class="lab-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-slate-300">CSE / AI / Web</button>
+        </div>
+      </div>
+
+      <div id="labs-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Interactive Toolkit Section -->
+    <section id="toolkit" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">LIVE UTILITIES</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">IPv4 Subnetting &amp; IOS CLI Reference</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="calculator" class="w-5 h-5 text-sky-400"></i>
+            <h3 class="font-bold text-white">IPv4 CIDR Subnet Calculator</h3>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 mb-4">
+            <input id="subnet-ip" type="text" value="192.168.10.45" class="flex-1 px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/90 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <select id="subnet-cidr" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/90 text-white font-mono text-sm">
+              <option value="24">/24 (255.255.255.0)</option>
+              <option value="25">/25 (255.255.255.128)</option>
+              <option value="26" selected>/26 (255.255.255.192)</option>
+              <option value="27">/27 (255.255.255.224)</option>
+              <option value="28">/28 (255.255.255.240)</option>
+              <option value="29">/29 (255.255.255.248)</option>
+              <option value="30">/30 (255.255.255.252)</option>
+            </select>
+            <button id="btn-calc-subnet" type="button" class="px-4 py-2 rounded-lg gradient-btn text-slate-950 text-sm font-semibold">Calculate</button>
+          </div>
+          <div id="subnet-error" class="hidden text-xs text-rose-400 mb-3">Enter a valid IPv4 address (e.g., 192.168.10.45).</div>
+          <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <div class="text-slate-400">Network</div>
+              <div id="res-network" class="text-sm font-bold text-sky-400 mt-0.5">192.168.10.0/26</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <div class="text-slate-400">Broadcast</div>
+              <div id="res-broadcast" class="text-sm font-bold text-white mt-0.5">192.168.10.63</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <div class="text-slate-400">Usable Range</div>
+              <div id="res-range" class="text-sm font-bold text-emerald-400 mt-0.5">192.168.10.1 – .62</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <div class="text-slate-400">Hosts | Wildcard</div>
+              <div id="res-hosts" class="text-sm font-bold text-white mt-0.5">62 | 0.0.0.63</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal-square" class="w-5 h-5 text-emerald-400"></i>
+              <h3 class="font-bold text-white">Cisco IOS CLI Reference</h3>
+            </div>
+            <select id="cli-category" class="px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-200">
+              <option value="basic">Router &amp; Switch Check</option>
+              <option value="troubleshoot">Connectivity &amp; Routing</option>
+            </select>
+          </div>
+          <div id="cli-list" class="space-y-2 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (GET IN TOUCH) -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/60">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-sky-400">GET IN TOUCH</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Contact Me</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Seeking an internship or entry-level role in Networking, IT Support, or Network Administration. Feel free to reach out!
+          </p>
+          <div class="space-y-3.5 text-sm">
+            <div class="flex items-center gap-3 text-slate-300">
+              <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>mehedihasansikder123@gmail.com</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-300">
+              <i data-lucide="phone" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>+8801614081889 / +8801859528863</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-300">
+              <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>Dhaka, Bangladesh</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-300">
+              <i data-lucide="linkedin" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <a href="https://www.linkedin.com/in/mehedi-hasan-8758b2338" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 truncate">linkedin.com/in/mehedi-hasan-8758b2338</a>
+            </div>
+            <div class="flex items-center gap-3 text-slate-300">
+              <i data-lucide="github" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <a href="https://github.com/mehedihasansikder123-dev" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 truncate">github.com/mehedihasansikder123-dev</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="msg-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="msg-email" type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="msg-phone" type="text" placeholder="Phone (Optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <input id="msg-subject" type="text" required placeholder="Subject" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <textarea id="msg-body" rows="3" required placeholder="Message / Interview Details..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl gradient-btn text-slate-950 text-sm font-semibold">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3-Column Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#03050a] relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8 text-xs">
+      <div class="space-y-3">
+        <div class="text-lg font-extrabold text-white">Mehedi<span class="gradient-text">.</span></div>
+        <p class="text-slate-400 leading-relaxed">B.Sc. in CSE student at Dhaka International University focused on Networking, IT Support &amp; Network Administration.</p>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Open to opportunities
+        </span>
+      </div>
+      <div class="space-y-2">
+        <div class="font-bold text-white uppercase tracking-wider">Quick Links</div>
+        <div class="flex flex-col gap-1.5 text-slate-400">
+          <a href="#home" class="hover:text-sky-400">Home</a>
+          <a href="#about" class="hover:text-sky-400">About</a>
+          <a href="#resume" class="hover:text-sky-400">Resume</a>
+          <a href="#portfolio" class="hover:text-sky-400">Projects</a>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="font-bold text-white uppercase tracking-wider">Career Interests</div>
+        <div class="flex flex-col gap-1.5 text-slate-400">
+          <span>Computer Networking</span>
+          <span>IT Support Operations</span>
+          <span>Network Administration</span>
+          <span>Cisco Packet Tracer</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-800/70 py-4 px-4 sm:px-6 max-w-6xl mx-auto flex items-center justify-between text-xs text-slate-500">
+      <span>© 2026 Md. Mehedi Hasan Sikder. All rights reserved.</span>
+      <a href="#home" class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 no-print">
+        <span>Back to top</span>
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Theme Studio Modal -->
+  <div id="theme-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md glass-card rounded-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Theme Studio</h3>
+        <button id="btn-close-theme" type="button" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-3" id="theme-presets">
+        <button data-theme="obsidian" class="p-3 rounded-xl border border-sky-400/50 bg-slate-900/90 text-left">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-400"></span><span class="text-xs font-bold text-white">Obsidian</span></div>
+          <div class="text-[10px] text-slate-400 mt-1">Cyber Neon</div>
+        </button>
+        <button data-theme="emerald" class="p-3 rounded-xl border border-slate-700 bg-slate-900/90 text-left">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-400"></span><span class="text-xs font-bold text-white">Emerald</span></div>
+          <div class="text-[10px] text-slate-400 mt-1">Matrix NOC</div>
+        </button>
+        <button data-theme="amethyst" class="p-3 rounded-xl border border-slate-700 bg-slate-900/90 text-left">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-400"></span><span class="text-xs font-bold text-white">Amethyst</span></div>
+          <div class="text-[10px] text-slate-400 mt-1">Violet Pulse</div>
+        </button>
+        <button data-theme="solar" class="p-3 rounded-xl border border-slate-700 bg-slate-900/90 text-left">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400"></span><span class="text-xs font-bold text-white">Solar</span></div>
+          <div class="text-[10px] text-slate-400 mt-1">Amber Gold</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Preview Modal -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl glass-card rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+        <h3 id="cert-modal-title" class="text-sm font-bold text-white truncate pr-4">Certificate</h3>
+        <button id="btn-close-cert" type="button" class="text-slate-400 hover:text-white shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 bg-slate-950 flex justify-center">
+        <img id="cert-modal-img" src="" alt="Certificate Preview" class="max-h-[75vh] w-auto rounded-lg object-contain max-w-full" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="lab-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-card rounded-2xl shadow-2xl">
+      <div class="sticky top-0 flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#04060d]/95 backdrop-blur">
+        <div>
+          <span id="modal-lab-tag" class="text-[11px] font-mono uppercase text-sky-400"></span>
+          <h3 id="modal-lab-title" class="text-lg font-bold text-white"></h3>
+        </div>
+        <button id="btn-close-lab" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 space-y-5">
+        <p id="modal-lab-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Architecture / Topology Overview</div>
+          <div id="modal-lab-svg" class="flex justify-center overflow-x-auto"></div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="text-xs font-mono text-slate-400">Sample Commands / Implementation</span>
+            <button id="btn-copy-cli" type="button" class="inline-flex items-center gap-1 text-xs font-mono text-sky-400 hover:text-sky-300">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span>
+            </button>
+          </div>
+          <pre id="modal-lab-cli" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed text-emerald-300"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
